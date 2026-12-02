@@ -2,6 +2,9 @@
 
 Rilis installer **reconcile-apps** untuk Windows. Repo ini hanya berisi file rilis, bukan kode.
 
+**Panduan lengkap:** https://product-00a.github.io/reconcile-apps-release/ (memasang, aktivasi, rekon harian, arti
+kategori selisih, file hasil, dan FAQ).
+
 ## Memasang
 
 1. Buka [Releases terbaru](https://github.com/product-00A/reconcile-apps-release/releases/latest).
