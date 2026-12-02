@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="id" data-tema="terang" data-kepadatan="normal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panduan reconcile-apps</title>
+  <meta name="description" content="Cara memasang, mengaktifkan, dan memakai reconcile-apps untuk rekonsiliasi transaksi harian.">
+  <script>
+    (function () {
+      try {
+        var t = new URLSearchParams(location.search).get("tema");
+        if (t === "gelap" || t === "terang") document.documentElement.dataset.tema = t;
+        else if (window.matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.tema = "gelap";
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="panduan.css">
+</head>
+<body>
+<div class="situs">
+
+  <header class="topbar">
+    <div class="logo"><div class="logo-ikon"><i data-ik="cek"></i></div>reconcile-apps</div>
+    <span class="judul-sub">Panduan pengguna</span>
+    <div class="spacer"></div>
+    <a class="tombol utama kecil" href="https://github.com/product-00A/reconcile-apps-release/releases/latest" aria-label="Unduh aplikasi"><i data-ik="unduh"></i>Unduh aplikasi</a>
+  </header>
+
+  <nav class="sidebar" aria-label="Isi panduan">
+    <div class="grup-nav">Mulai</div>
+    <a class="nav-item" href="#pasang"><i data-ik="unduh"></i>Memasang</a>
+    <a class="nav-item" href="#aktivasi"><i data-ik="kunci"></i>Aktivasi</a>
+    <a class="nav-item" href="#awal"><i data-ik="orang"></i>Pengaturan awal</a>
+    <div class="grup-nav">Rekon harian</div>
+    <a class="nav-item" href="#rekon"><i data-ik="baru"></i>Rekon baru</a>
+    <a class="nav-item" href="#hasil"><i data-ik="file"></i>Hasil rekon</a>
+    <a class="nav-item" href="#audit"><i data-ik="audit"></i>Audit selisih</a>
+    <a class="nav-item" href="#kategori"><i data-ik="info"></i>Arti kategori</a>
+    <a class="nav-item" href="#riwayat"><i data-ik="riwayat"></i>Riwayat</a>
+    <a class="nav-item" href="#folder"><i data-ik="folder"></i>File hasil</a>
+    <div class="grup-nav">Lainnya</div>
+    <a class="nav-item" href="#pembaruan"><i data-ik="ulang"></i>Pembaruan</a>
+    <a class="nav-item" href="#faq"><i data-ik="buku"></i>FAQ</a>
+  </nav>
+
+  <main class="konten"><div class="halaman">
+
+    <div class="kepala"><div>
+      <h1>Panduan reconcile-apps</h1>
+      <div class="muted">Mencocokkan export transaksi internal dengan data vendor, lalu menemukan selisihnya. Semua diproses di komputer Anda. Data transaksi tidak dikirim ke internet.</div>
+    </div></div>
+
+    <div class="pesan info"><span class="ikon"><i data-ik="info"></i></span>
+      <div class="isi-pesan"><b>Rekon harian dalam 4 langkah</b>
+        <span class="muted">Masukkan file internal dan vendor, tekan <span class="nama-tombol">Mulai rekon</span>, tinjau selisih di Audit selisih, lalu tandai hasilnya.</span></div></div>
+
+    <!-- 1 -->
+    <section class="bagian kartu j-normal kolom" id="pasang">
+      <div class="kepala-bagian"><span class="nomor">1</span><h2>Memasang aplikasi</h2></div>
+      <p class="muted">Aplikasi untuk Windows. Pemasangan tidak butuh hak admin Windows.</p>
+      <ol class="langkah-panduan">
+        <li><div>Buka <a href="https://github.com/product-00A/reconcile-apps-release/releases/latest">halaman rilis terbaru</a>, lalu unduh <span class="mono">reconcile-apps-setup-&lt;versi&gt;.exe</span>.</div></li>
+        <li><div>Jalankan file itu. Bila muncul <b>Windows protected your PC</b>, klik <b>More info</b>, lalu <b>Run anyway</b>.</div></li>
+        <li><div>Ikuti langkah pemasangan sampai selesai. Aplikasi muncul di menu Start dengan nama <b>reconcile-apps</b>.</div></li>
+      </ol>
+    </section>
+
+    <!-- 2 -->
+    <section class="bagian kartu j-normal kolom" id="aktivasi">
+      <div class="kepala-bagian"><span class="nomor">2</span><h2>Aktivasi</h2></div>
+      <p class="muted">Aplikasi hanya bisa dipakai dengan kode aktivasi dari admin. Satu kode berlaku untuk satu orang di satu komputer.</p>
+      <ol class="langkah-panduan">
+        <li><div>Buka aplikasi. Layar aktivasi menampilkan <b>ID komputer</b>, misalnya <span class="mono">Q7MZ-K2PA-W4XD</span>.</div></li>
+        <li><div>Klik <span class="nama-tombol">Salin</span>, lalu kirim ID itu ke admin lewat chat atau email.</div></li>
+        <li><div>Admin membalas dengan kode aktivasi berupa teks yang diawali <span class="mono">RA1.</span>, atau file <span class="mono">.rca</span>.</div></li>
+        <li><div>Tempel kode di kolom <b>Kode aktivasi</b>, atau klik <span class="nama-tombol">Pilih file kode</span>. Lalu klik <span class="nama-tombol">Aktifkan</span>.</div></li>
+      </ol>
+      <figure class="layar"><img src="gambar/aktivasi.png" alt="Layar aktivasi dengan ID komputer dan kolom kode aktivasi" loading="lazy" width="928" height="494">
+        <figcaption>Layar aktivasi. ID komputer di sini contoh, milik Anda akan berbeda.</figcaption></figure>
+      <p class="muted kecil">Ganti laptop? Kirim ID komputer yang baru ke admin untuk kode baru. Aktivasi tetap tersimpan saat aplikasi diperbarui.</p>
+    </section>
+
+    <!-- 3 -->
+    <section class="bagian kartu j-normal kolom" id="awal">
+      <div class="kepala-bagian"><span class="nomor">3</span><h2>Pengaturan awal</h2></div>
+      <p class="muted">Muncul sekali setelah aktivasi.</p>
+      <ol class="langkah-panduan">
+        <li><div><b>Nama Anda</b>: dicatat setiap kali Anda memproses atau menandai hasil. Bila nama sudah ada dari kode aktivasi, kolom ini terkunci.</div></li>
+        <li><div><b>Simpan hasil rekon di</b>: pilih folder untuk semua file hasil, misalnya <span class="mono">Documents\Rekon</span>.</div></li>
+        <li><div>Klik <span class="nama-tombol">Mulai pakai</span>.</div></li>
+      </ol>
+      <p class="muted kecil">Nama, folder hasil, dan tema bisa diubah nanti di <b>Pengaturan</b> (kanan atas).</p>
+    </section>
+
+    <!-- 4 -->
+    <section class="bagian kartu j-normal kolom" id="rekon">
+      <div class="kepala-bagian"><span class="nomor">4</span><h2>Rekon baru</h2></div>
+      <p>Siapkan dua jenis file untuk tanggal yang sama:</p>
+      <ul class="poin muted">
+        <li><b>File internal</b>: export dari backoffice (CSV atau Excel), IN dan/atau OUT.</li>
+        <li><b>File vendor</b>: export dari dashboard vendor (CSV atau Excel), IN dan/atau OUT.</li>
+      </ul>
+      <p class="muted">Pakai file asli hasil export. Jangan dibuka lalu disimpan ulang dari Excel, karena format angka dan tanggal bisa berubah.</p>
+      <ol class="langkah-panduan">
+        <li><div>Buka <b>Rekon baru</b> di menu kiri.</div></li>
+        <li><div>Klik <span class="nama-tombol">Tambah file</span> di kotak <b>File internal</b> dan <b>File vendor</b>. Boleh banyak file sekaligus, termasuk beberapa tanggal.</div></li>
+        <li><div>Aplikasi langsung memeriksa file. Tabel <b>Ditemukan di file</b> menampilkan setiap credential, tanggal, dan arah (IN/OUT) beserta statusnya.</div></li>
+        <li><div>Pastikan baris yang ingin diproses berstatus <span class="chip k-selesai"><i data-ik="cek"></i>Siap</span>, lalu klik <span class="nama-tombol">Mulai rekon</span>.</div></li>
+      </ol>
+      <figure class="layar"><img src="gambar/unggah-siap.png" alt="Layar Rekon baru dengan file internal dan vendor, dua baris siap diproses" loading="lazy" width="1280" height="820">
+        <figcaption>Dua file internal dan dua file vendor. IN dan OUT tanggal 24 Nov siap diproses.</figcaption></figure>
+
+      <h3>Bila ada file yang bermasalah</h3>
+      <p class="muted">Kartu merah menyebut nama file, nomor baris, dan cara memperbaikinya. Baris terkait berstatus <span class="chip k-peringatan"><i data-ik="segitiga"></i>Perlu tindakan</span>, sedangkan baris lain tetap bisa diproses.</p>
+      <ul class="poin muted">
+        <li>Export ulang file dari sumbernya, lalu tambahkan lagi. File dengan nama sama otomatis diganti.</li>
+        <li><b>File belum lengkap</b>: file internal atau vendor untuk tanggal dan arah itu belum ada. Klik <span class="nama-tombol">Tambah file</span> di baris itu.</li>
+      </ul>
+      <figure class="layar"><img src="gambar/validasi-gagal.png" alt="Kartu galat: kolom Amount kosong di dua baris" loading="lazy" width="1280" height="1000">
+        <figcaption>Contoh file yang tidak lolos pemeriksaan. OUT tetap bisa diproses.</figcaption></figure>
+    </section>
+
+    <!-- 5 -->
+    <section class="bagian kartu j-normal kolom" id="hasil">
+      <div class="kepala-bagian"><span class="nomor">5</span><h2>Membaca hasil rekon</h2></div>
+      <p class="muted">Setelah proses selesai, aplikasi membuka <b>Hasil rekon</b>. Ada satu kartu untuk Cash In (IN) dan satu untuk Cash Out (OUT).</p>
+      <ul class="poin muted">
+        <li><b>Angka besar</b>: jumlah transaksi selisih. <b>Selisih uang</b>: nilai selisih dari transaksi yang sukses.</li>
+        <li><b>Batang warna</b>: komposisi hasil. Hijau cocok, ungu masih pending, kuning dan merah muda selisih. Lihat <a href="#kategori">Arti kategori</a>.</li>
+        <li><b>Data utuh</b>: jumlah baris dan nominal yang terbaca sama dengan file asli.</li>
+        <li><b>Rincian</b> di bawahnya mengelompokkan selisih per kategori, tanggal bayar, status, dan channel.</li>
+      </ul>
+      <figure class="layar"><img src="gambar/hasil.png" alt="Hasil rekon: IN 43 transaksi selisih, OUT tanpa selisih" loading="lazy" width="1280" height="1180">
+        <figcaption>IN ada selisih (43 transaksi), OUT tanpa selisih.</figcaption></figure>
+
+      <h3>Menandai hasil</h3>
+      <div class="tabel-wrap"><table>
+        <thead><tr><th class="lebar-label">Tombol</th><th>Kapan dipakai</th></tr></thead>
+        <tbody>
+          <tr><td><span class="nama-tombol">Tandai selesai</span></td><td>Hasil tanpa selisih. Tidak perlu mengisi apa pun.</td></tr>
+          <tr><td><span class="nama-tombol">Tandai sudah dicek</span></td><td>Hasil yang ada selisihnya. Selisih tetap tercatat, dan <b>tindak lanjut wajib diisi</b>, misalnya "Sudah dilaporkan ke vendor, tiket #123".</td></tr>
+        </tbody></table></div>
+      <p class="muted kecil">Nama dan waktu Anda ikut tercatat. Bila tanggal yang sama diproses ulang, tanda ini dicabut.</p>
+      <figure class="layar"><img src="gambar/dialog-sudah-dicek.png" alt="Dialog Tandai sudah dicek dengan kolom tindak lanjut" loading="lazy" width="1280" height="820">
+        <figcaption>Tindak lanjut cukup satu kalimat.</figcaption></figure>
+    </section>
+
+    <!-- 6 -->
+    <section class="bagian kartu j-normal kolom" id="audit">
+      <div class="kepala-bagian"><span class="nomor">6</span><h2>Audit selisih</h2></div>
+      <p class="muted">Tempat meninjau selisih satu per satu. Buka lewat tombol <span class="nama-tombol">Tinjau … selisih</span> di Hasil rekon, atau menu <b>Audit selisih</b>.</p>
+      <ol class="langkah-panduan">
+        <li><div>Pilih kategori di bagian atas, misalnya <b>Beda status</b>, atau biarkan <b>Semua</b>.</div></li>
+        <li><div>Klik transaksi di daftar kiri. Cari Ref No atau Merchant Ref lewat kolom pencarian.</div></li>
+        <li><div>Panel kanan menjelaskan kategori dan tindak lanjutnya. <b>Perbandingan data</b> menyandingkan kolom internal dan vendor, dan kolom yang berbeda diberi warna.</div></li>
+        <li><div>Klik <b>Selengkapnya di FAQ</b> untuk langkah tindak lanjut lengkap.</div></li>
+      </ol>
+      <figure class="layar"><img src="gambar/audit.png" alt="Audit selisih dengan daftar transaksi dan perbandingan data" loading="lazy" width="1280" height="1180">
+        <figcaption>Transaksi yang hanya ada di file vendor. Kolom internal kosong dan diberi warna.</figcaption></figure>
+    </section>
+
+    <!-- 7 -->
+    <section class="bagian kartu j-normal kolom" id="kategori">
+      <div class="kepala-bagian"><span class="nomor">7</span><h2>Arti kategori</h2></div>
+      <p class="muted">Setiap transaksi masuk satu kategori. Kategori merah muda (kritis) didahulukan.</p>
+      <div class="tabel-wrap"><table>
+        <thead><tr><th class="lebar-label">Kategori</th><th>Artinya</th><th>Yang dilakukan</th></tr></thead>
+        <tbody>
+          <tr><td><span class="swatch seg-kritis"></span><b>Vendor sukses, internal belum</b></td><td>Dana sudah diterima vendor, tetapi di internal belum tercatat sukses.</td><td>Cek di backoffice, laporkan ke tim backoffice dengan Ref No, nominal, dan waktu.</td></tr>
+          <tr><td><span class="swatch seg-kritis"></span><b>Internal sukses, vendor belum</b></td><td>Sukses di internal, tetapi dana belum ada di vendor.</td><td>Konfirmasi ke vendor. Bila vendor menyatakan gagal, laporkan ke backoffice.</td></tr>
+          <tr><td><span class="swatch seg-kritis"></span><b>Hanya ada di vendor</b></td><td>Ada di file vendor, tidak ada di export internal.</td><td>Pastikan export internal lengkap. Bila sudah, cari Ref No di backoffice.</td></tr>
+          <tr><td><span class="swatch seg-kritis"></span><b>Hanya ada di internal</b></td><td>Ada di internal, tidak ada di file vendor.</td><td>Pastikan file vendor lengkap (semua sheet; tarikan Senin ikut berisi Sabtu dan Minggu), lalu konfirmasi ke vendor.</td></tr>
+          <tr><td><span class="swatch seg-selisih"></span><b>Beda nominal</b></td><td>Ref No sama, nominal berbeda.</td><td>Bandingkan di Perbandingan data, konfirmasi ke vendor nominal yang benar.</td></tr>
+          <tr><td><span class="swatch seg-selisih"></span><b>Beda status</b></td><td>Ref No dan nominal sama, status berbeda, misalnya internal EXPIRED dan vendor Pending.</td><td>Cek status final di dashboard vendor. Bila vendor akhirnya sukses, laporkan ke backoffice.</td></tr>
+          <tr><td><span class="swatch seg-selisih"></span><b>Ref No ganda</b></td><td>Ref No yang sama muncul lebih dari sekali.</td><td>Cek apakah file terpilih dua kali atau export berisi baris dobel.</td></tr>
+          <tr><td><span class="swatch seg-selisih"></span><b>Cocok lewat Merchant Ref</b></td><td>Ref No internal kosong atau salah, tetapi ketemu lewat Merchant Ref.</td><td>Tidak ada selisih uang. Minta backoffice memperbaiki Ref No.</td></tr>
+          <tr><td><span class="swatch seg-selisih"></span><b>Beda Merchant Ref</b></td><td>Ref No sama, Merchant Ref berbeda.</td><td>Investigasi bersama backoffice.</td></tr>
+          <tr><td><span class="swatch seg-selisih"></span><b>Beda tanggal bayar</b></td><td>Sukses di kedua sisi, tanggal bayar berbeda (biasanya tengah malam).</td><td>Informasi saja.</td></tr>
+          <tr><td><span class="swatch seg-pending"></span><b>Cocok, masih pending</b></td><td>Sama-sama pending di internal dan vendor.</td><td>Cek lagi di tarikan berikutnya.</td></tr>
+          <tr><td><span class="swatch seg-gagal"></span><b>Gagal sebelum ke vendor</b></td><td>Gagal di internal dan memang tidak dikirim ke vendor.</td><td>Wajar, tidak ada tindakan.</td></tr>
+          <tr><td><span class="swatch seg-final"></span><b>Cocok, sudah final</b></td><td>Ada di kedua sisi, nominal dan status sama.</td><td>Tidak ada.</td></tr>
+        </tbody></table></div>
+      <p class="muted kecil">Penjelasan yang sama ada di aplikasi: <b>Panduan &amp; FAQ</b> di kiri bawah, tab <b>Arti warna &amp; status</b> dan <b>FAQ selisih</b>.</p>
+    </section>
+
+    <!-- 8 -->
+    <section class="bagian kartu j-normal kolom" id="riwayat">
+      <div class="kepala-bagian"><span class="nomor">8</span><h2>Riwayat dan proses ulang</h2></div>
+      <p class="muted"><b>Riwayat</b> berisi semua hasil rekon, terbaru di atas. Saring per credential atau status cek, atau cari tanggal. Klik baris untuk detail.</p>
+      <figure class="layar"><img src="gambar/riwayat.png" alt="Daftar riwayat rekon" loading="lazy" width="1280" height="760">
+        <figcaption>Kolom Status cek menunjukkan hasil yang belum ditandai.</figcaption></figure>
+      <p class="muted"><b>Proses ulang</b> terjadi bila Anda memproses lagi tanggal, credential, dan arah yang sama, misalnya setelah vendor mengirim file susulan. Aplikasi meminta konfirmasi dulu, lalu:</p>
+      <ul class="poin muted">
+        <li>hasil lama dipindah ke folder <span class="mono">4_riwayat</span>,</li>
+        <li>file hasil diperbarui dan perubahan kategori dicatat,</li>
+        <li>tanda selesai atau sudah dicek dicabut, jadi perlu ditandai lagi.</li>
+      </ul>
+    </section>
+
+    <!-- 9 -->
+    <section class="bagian kartu j-normal kolom" id="folder">
+      <div class="kepala-bagian"><span class="nomor">9</span><h2>File hasil</h2></div>
+      <p class="muted">Satu folder per tanggal dan credential, di dalam folder hasil yang Anda pilih. Buka cepat lewat tombol di bagian <b>File hasil</b> pada Hasil rekon.</p>
+<div class="kotak-folder">20261124_vendora_va-alfa\
+├─ ringkasan_rekon_20261124.xlsx   <span class="ket">ringkasan IN dan OUT</span>
+├─ 1_in\
+│  ├─ laporan_rekon_in_20261124.xlsx   <span class="ket">laporan lengkap IN</span>
+│  ├─ selisih_rekon_in_20261124.csv    <span class="ket">hanya transaksi selisih</span>
+│  ├─ detail_rekon_in_20261124.csv     <span class="ket">semua transaksi dan kategorinya</span>
+│  └─ failed_… / expired_…csv          <span class="ket">transaksi gagal dan kedaluwarsa</span>
+├─ 2_out\                              <span class="ket">isi sama untuk OUT</span>
+├─ 3_FTP-Merchant\                     <span class="ket">paket SFTP cadangan</span>
+├─ 4_riwayat\                          <span class="ket">hasil lama, bila pernah diproses ulang</span>
+└─ log_proses.txt                      <span class="ket">catatan proses</span></div>
+      <p class="muted"><b>Paket SFTP cadangan</b> (<span class="mono">3_FTP-Merchant</span>) berformat sama dengan file SFTP merchant. Dipakai bila unggah otomatis ke SFTP bermasalah dan tim finance perlu mengunggah manual.</p>
+      <p class="muted kecil">File asli yang Anda masukkan tidak pernah diubah atau dipindah.</p>
+    </section>
+
+    <!-- 10 -->
+    <section class="bagian kartu j-normal kolom" id="pembaruan">
+      <div class="kepala-bagian"><span class="nomor">10</span><h2>Pembaruan</h2></div>
+      <p class="muted">Aplikasi mengecek versi baru setiap kali dibuka. Bila ada, muncul dialog seperti di bawah.</p>
+      <ol class="langkah-panduan">
+        <li><div>Klik <span class="nama-tombol">Perbarui sekarang</span>. Aplikasi tertutup sebentar, memasang versi baru, lalu terbuka lagi.</div></li>
+        <li><div>Pengaturan, aktivasi, vendor tambahan, dan nama bank tetap ada.</div></li>
+      </ol>
+      <figure class="layar"><img src="gambar/pembaruan.png" alt="Dialog versi baru tersedia" loading="lazy" width="1280" height="760">
+        <figcaption>Klik Nanti bila sedang memproses. Dialog muncul lagi saat aplikasi dibuka berikutnya.</figcaption></figure>
+      <p class="muted kecil">Hanya pembaruan resmi yang ditandatangani admin yang akan dipasang. Cek manual lewat <b>Pengaturan › Tentang › Cek pembaruan</b>.</p>
+    </section>
+
+    <!-- 11 -->
+    <section class="bagian kartu j-normal kolom" id="faq">
+      <div class="kepala-bagian"><span class="nomor">11</span><h2>FAQ</h2></div>
+      <div class="faq-web">
+        <details><summary><i data-ik="info"></i>Kenapa file tidak lolos pemeriksaan?<span class="panah"><i data-ik="bawah"></i></span></summary>
+          <div class="isi-faq">Kartu merah di Rekon baru menyebut alasan, nama file, nomor baris, dan cara memperbaikinya. Perbaiki di sumbernya: export ulang dari backoffice atau dashboard vendor, jangan simpan ulang dari Excel. Lalu pilih ulang file versi baru. File dengan nama sama otomatis diganti.</div></details>
+        <details><summary><i data-ik="info"></i>Kenapa muncul "File belum lengkap"?<span class="panah"><i data-ik="bawah"></i></span></summary>
+          <div class="isi-faq">File salah satu sisi (internal atau vendor) untuk tanggal dan arah itu belum ada. Tambahkan file yang kurang lewat tombol Tambah file di baris itu.</div></details>
+        <details><summary><i data-ik="info"></i>Kenapa muncul "Data tidak utuh"?<span class="panah"><i data-ik="bawah"></i></span></summary>
+          <div class="isi-faq">Jumlah baris atau nominal yang terbaca tidak sama dengan file asli, jadi hasilnya tidak disimpan. Periksa file (misalnya ada baris rusak), export ulang, lalu proses ulang.</div></details>
+        <details><summary><i data-ik="info"></i>Apa beda "Tandai selesai" dan "Tandai sudah dicek"?<span class="panah"><i data-ik="bawah"></i></span></summary>
+          <div class="isi-faq">Tandai selesai untuk hasil tanpa selisih. Tandai sudah dicek untuk hasil yang ada selisihnya: selisih tetap tercatat dan tindak lanjut wajib diisi. Nama dan waktu tercatat. Proses ulang mencabut tanda ini.</div></details>
+        <details><summary><i data-ik="info"></i>Apa yang terjadi bila tanggal yang sama diproses ulang?<span class="panah"><i data-ik="bawah"></i></span></summary>
+          <div class="isi-faq">Hasil lama dipindah ke folder 4_riwayat, file hasil diperbarui, perubahan kategori dicatat, dan tanda selesai dicabut.</div></details>
+        <details><summary><i data-ik="info"></i>Muncul "file dari vendor yang belum dikenal". Apa yang harus dilakukan?<span class="panah"><i data-ik="bawah"></i></span></summary>
+          <div class="isi-faq">Aplikasi belum mengenal format file vendor itu. Klik Tambah vendor, lalu ikuti langkahnya untuk mencocokkan kolom dan status. Cukup sekali; setelah itu file dari vendor itu dikenali otomatis. Hubungi tim teknis bila ragu.</div></details>
+        <details><summary><i data-ik="info"></i>Apakah data transaksi dikirim ke internet?<span class="panah"><i data-ik="bawah"></i></span></summary>
+          <div class="isi-faq">Tidak. Semua data diproses di komputer Anda. Aplikasi hanya terhubung ke internet untuk mengecek versi baru.</div></details>
+        <details><summary><i data-ik="info"></i>Saya ganti laptop. Apa yang perlu dilakukan?<span class="panah"><i data-ik="bawah"></i></span></summary>
+          <div class="isi-faq">Pasang aplikasi di laptop baru, lalu kirim ID komputer yang baru ke admin untuk kode aktivasi baru. Pindahkan folder hasil bila riwayat lama ingin tetap terlihat.</div></details>
+        <details><summary><i data-ik="info"></i>Bagaimana menghapus aplikasi?<span class="panah"><i data-ik="bawah"></i></span></summary>
+          <div class="isi-faq">Settings › Apps › Installed apps › reconcile-apps › Uninstall. Setelah terhapus, pilih Ya bila pengaturan dan aktivasi juga ingin dihapus, misalnya bila laptop akan dipakai orang lain. Folder hasil rekon tidak pernah ikut terhapus.</div></details>
+      </div>
+      <p class="muted kecil">Langkah tindak lanjut per jenis selisih juga ada di aplikasi: <b>Panduan &amp; FAQ › FAQ selisih</b>.</p>
+    </section>
+
+    <div class="pesan sukses"><span class="ikon"><i data-ik="orang"></i></span>
+      <div class="isi-pesan"><b>Butuh bantuan?</b>
+        <span class="muted">Untuk aktivasi dan akses, hubungi admin. Untuk galat atau format file baru, hubungi tim teknis dan sertakan tangkapan layar serta file <span class="mono">log_proses.txt</span>.</span></div></div>
+
+    <footer class="kaki-situs"><span>reconcile-apps</span><span>·</span><span>Gambar memakai data contoh.</span></footer>
+  </div></main>
+</div>
+<script src="ikon.js"></script>
+<script>
+  (function () {
+    document.querySelectorAll("i[data-ik]").forEach(function (el) {
+      var p = (window.IK || {})[el.dataset.ik] || "";
+      el.outerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + "</svg>";
+    });
+    var tautan = Array.prototype.slice.call(document.querySelectorAll(".sidebar .nav-item"));
+    var bagian = tautan.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+    function tandai() {
+      var batas = window.innerHeight * 0.3, aktif = 0;
+      bagian.forEach(function (b, i) { if (b && b.getBoundingClientRect().top <= batas) aktif = i; });
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) aktif = bagian.length - 1;
+      tautan.forEach(function (a, i) { a.classList.toggle("aktif", i === aktif); });
+    }
+    window.addEventListener("scroll", tandai, { passive: true });
+    tandai();
+  })();
+</script>
+</body>
+</html>
